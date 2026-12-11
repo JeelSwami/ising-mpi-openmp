@@ -104,30 +104,32 @@ counts and writes `scaling.csv`. `plot.py` needs matplotlib and writes
 
 ![Speedup against core count](scaling.png)
 
-Measured on one Apple M6 machine with 12 cores, on 11 December 2026:
+Measured on one Apple M6 machine with 12 cores, on 11 December 2026. Each
+configuration ran twice and the table gives the faster run:
 
 | Ranks | Threads | Seconds | Speedup |
 |---|---|---|---|
-| 1 | 1 | 6.74 | 1.00 |
-| 1 | 2 | 3.82 | 1.77 |
-| 1 | 4 | 2.01 | 3.35 |
-| 1 | 8 | 1.01 | 6.68 |
-| 1 | 12 | 0.92 | 7.36 |
-| 2 | 1 | 3.71 | 1.82 |
-| 4 | 1 | 1.97 | 3.43 |
-| 8 | 1 | 1.21 | 5.58 |
-| 12 | 1 | 0.94 | 7.19 |
-| 6 | 2 | 0.89 | 7.56 |
+| 1 | 1 | 6.20 | 1.00 |
+| 1 | 2 | 3.33 | 1.86 |
+| 1 | 4 | 1.92 | 3.23 |
+| 1 | 8 | 1.05 | 5.87 |
+| 1 | 12 | 1.00 | 6.18 |
+| 2 | 1 | 3.18 | 1.95 |
+| 4 | 1 | 1.81 | 3.42 |
+| 8 | 1 | 1.03 | 6.03 |
+| 12 | 1 | 0.91 | 6.79 |
+| 6 | 2 | 0.94 | 6.57 |
 
 The table lists 10 of the 14 runs in `scaling.csv`. The other two hybrid
-layouts, 2 x 6 and 4 x 3, took 1.085 s and 1.033 s.
+layouts, 2 x 6 and 4 x 3, took 1.046 s and 0.954 s.
 
 Read these numbers with two limits in mind. The 12 cores are of three
 different speeds, so the speedup cannot reach 12 even for a perfect code. And
-four other compute jobs were running on the machine during this measurement,
-which costs most at the high core counts. At 4 cores the efficiency is
-84 percent for OpenMP and 86 percent for MPI. The table should be measured again
-on an idle machine and on a cluster node with identical cores.
+one other job was using about three cores during the measurement, so the
+8-core and 12-core rows are lower bounds. At 4 cores the efficiency is
+81 percent for OpenMP and 86 percent for MPI. The two runs differed by up to
+18 percent. I have not yet measured this on a cluster node with identical
+cores.
 
 ## SLURM
 
