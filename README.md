@@ -78,8 +78,8 @@ This runs two checks and takes a few seconds.
 
 1. The output for L = 64 is compared between 1 rank with 1 thread and three
    other layouts (1 x 4, 2 x 2, 4 x 1). They must match exactly.
-2. Energy and magnetisation for L = 128 are compared with Onsager's exact
-   solution of the infinite lattice at T = 2.0 and T = 3.0.
+2. The energy for L = 128 is compared with Onsager's exact solution of the
+   infinite lattice at T = 2.0 and T = 3.0, and the magnetisation at T = 2.0.
 
 Result on 11 December 2026:
 
@@ -119,11 +119,14 @@ Measured on one Apple M6 machine with 12 cores, on 11 December 2026:
 | 12 | 1 | 0.94 | 7.19 |
 | 6 | 2 | 0.89 | 7.56 |
 
+The table lists 10 of the 14 runs in `scaling.csv`. The other two hybrid
+layouts, 2 x 6 and 4 x 3, took 1.085 s and 1.033 s.
+
 Read these numbers with two limits in mind. The 12 cores are of three
 different speeds, so the speedup cannot reach 12 even for a perfect code. And
 four other compute jobs were running on the machine during this measurement,
-which costs most at the high core counts. Up to 4 cores the efficiency is
-about 85 percent for both OpenMP and MPI. The table should be measured again
+which costs most at the high core counts. At 4 cores the efficiency is
+84 percent for OpenMP and 86 percent for MPI. The table should be measured again
 on an idle machine and on a cluster node with identical cores.
 
 ## SLURM
